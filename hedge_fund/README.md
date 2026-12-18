@@ -48,8 +48,9 @@ made at session T's close is executed at T+1's close, in both modes.
 poetry install                          # dependencies
 
 # .env needs (at repo root):
-#   FINANCIAL_DATASETS_API_KEY=...      # market/fundamentals data
-#   ANTHROPIC_API_KEY=...               # only for LLM agents (Buffett)
+#   SEC_USER_AGENT="app you@example.com"  # free SEC EDGAR fundamentals
+#   FMP_API_KEY=...                     # free tier: sector + earnings surprises
+#   DEEPSEEK_API_KEY=...                # only for LLM agents (Buffett)
 
 # THE command. No arguments: launch the interactive app (a Textual TUI).
 # Two modes: paper trading (your funds — run the next session behind an

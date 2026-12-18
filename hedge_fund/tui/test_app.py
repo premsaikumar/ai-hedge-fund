@@ -40,7 +40,7 @@ def isolated_configuration(tmp_path, monkeypatch):
     monkeypatch.setattr(keys, "ENV_PATH", saved)
     monkeypatch.setattr(ui, "ENV_PATH", saved)
     monkeypatch.setattr(ui, "ensure_mandates_dir", lambda: mandates)
-    for variable in (*PROVIDER_ENV_VARS.values(), "MOONSHOT_API_KEY", "FINANCIAL_DATASETS_API_KEY", "HEDGE_FUND_LLM_MODEL", "UNRELATED_KEY"):
+    for variable in (*PROVIDER_ENV_VARS.values(), "MOONSHOT_API_KEY", "FINANCIAL_DATASETS_API_KEY", "DATA_PROVIDER", "SEC_USER_AGENT", "HEDGE_FUND_LLM_MODEL", "UNRELATED_KEY"):
         # Track even initially absent keys, since dotenv and the UI set them
         # directly rather than through monkeypatch.
         monkeypatch.setenv(variable, "")
@@ -134,7 +134,7 @@ def test_picker_and_masked_key_save_or_cancel(save, isolated_configuration):
 
 
 def test_missing_key_gate_save_resumes_and_cancel_does_not(monkeypatch, isolated_configuration):
-    monkeypatch.setenv("FINANCIAL_DATASETS_API_KEY", "fixture-fd-key")
+    monkeypatch.setenv("SEC_USER_AGENT", "fixture-app fixture@example.com")
     monkeypatch.setenv("HEDGE_FUND_LLM_MODEL", "jev-1.13.0")
 
     async def scenario():
@@ -462,9 +462,9 @@ def test_paper_screen_runs_through_the_approval_step(monkeypatch):
     record, decided = _executed_and_decided()
     ledger.append(_session("2025-01-17", decision=decided, nav=100000))
     due = {"value": "2025-01-21"}
-    monkeypatch.setattr(ui, "FDClient", lambda: Mock(__enter__=lambda s: s, __exit__=lambda s, *a: None))
+    monkeypatch.setattr(ui, "open_data_client", lambda: Mock(__enter__=lambda s: s, __exit__=lambda s, *a: None))
     monkeypatch.setattr(ui, "next_session", lambda data, benchmark, last: due["value"])
-    monkeypatch.setenv("FINANCIAL_DATASETS_API_KEY", "x")
+    monkeypatch.setenv("SEC_USER_AGENT", "x")
     monkeypatch.setenv("HEDGE_FUND_LLM_MODEL", "jev-1.13.0")
     monkeypatch.setenv("TYPESAFE_API_KEY", "x")
     started: list = []
@@ -840,9 +840,9 @@ def test_builder_replaces_a_taken_name_only_after_yes_and_only_at_the_end():
 
 
 def test_builder_paper_mode_run_its_first_session_opens_the_approval_step(monkeypatch):
-    monkeypatch.setattr(ui, "FDClient", lambda: Mock(__enter__=lambda s: s, __exit__=lambda s, *a: None))
+    monkeypatch.setattr(ui, "open_data_client", lambda: Mock(__enter__=lambda s: s, __exit__=lambda s, *a: None))
     monkeypatch.setattr(ui, "next_session", lambda data, benchmark, last: "2025-01-21")
-    for variable in ("FINANCIAL_DATASETS_API_KEY", "TYPESAFE_API_KEY"):
+    for variable in ("SEC_USER_AGENT", "TYPESAFE_API_KEY"):
         monkeypatch.setenv(variable, "x")
     monkeypatch.setenv("HEDGE_FUND_LLM_MODEL", "jev-1.13.0")
 

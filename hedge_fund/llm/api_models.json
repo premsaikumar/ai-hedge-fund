@@ -30,6 +30,11 @@
     "provider": "xAI"
   },
   {
+    "display_name": "DeepSeek V4 Pro",
+    "model_name": "deepseek-v4-pro",
+    "provider": "DeepSeek"
+  },
+  {
     "display_name": "DeepSeek V4.1 Flash",
     "model_name": "deepseek-flash",
     "provider": "DeepSeek"

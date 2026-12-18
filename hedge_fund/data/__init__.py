@@ -1,7 +1,8 @@
-"""v2 data pipeline — data provider protocol, FD client, and response models."""
+"""v2 data pipeline — data provider protocol, clients, and response models."""
 
 from hedge_fund.data.cached import CachedDataClient
 from hedge_fund.data.client import FDClient, FDClientError
+from hedge_fund.data.free import FreeDataClient
 from hedge_fund.data.models import (
     CompanyFacts,
     CompanyNews,
@@ -14,6 +15,7 @@ from hedge_fund.data.models import (
     Price,
 )
 from hedge_fund.data.protocol import DataClient
+from hedge_fund.data.provider import open_data_client
 
 __all__ = [
     "CachedDataClient",
@@ -27,6 +29,8 @@ __all__ = [
     "FDClientError",
     "Filing",
     "FinancialMetrics",
+    "FreeDataClient",
     "InsiderTrade",
+    "open_data_client",
     "Price",
 ]

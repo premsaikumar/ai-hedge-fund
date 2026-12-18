@@ -39,8 +39,8 @@ aihf
 
 The app asks for keys the first time it needs them and saves them to `~/.hedge-fund/.env` — nothing to configure up front. It needs:
 
-- A [Financial Datasets](https://financialdatasets.ai) API key, for prices, fundamentals, and earnings.
-- One model API key for the investor agents. Supported providers: Anthropic, OpenAI, DeepSeek, Google, xAI, Kimi, TypeSafe (Jev).
+- Nothing paid for market data. By default (`DATA_PROVIDER=free`) prices come from Yahoo Finance and point-in-time fundamentals and insider trades from SEC EDGAR. SEC only asks for a contact string in `SEC_USER_AGENT` (app name and email). A free [FMP](https://financialmodelingprep.com) key in `FMP_API_KEY` adds sector data and the earnings surprises the PEAD model trades on. Set `DATA_PROVIDER=fd` to use [Financial Datasets](https://financialdatasets.ai) with `FINANCIAL_DATASETS_API_KEY` instead.
+- One model API key for the investor agents. The default model is DeepSeek V4 Pro (`DEEPSEEK_API_KEY`); `HEDGE_FUND_LLM_MODEL` or `--model` picks another. Supported providers: DeepSeek, Anthropic, OpenAI, Google, xAI, Kimi, TypeSafe (Jev).
 
 Keys exported in your shell always win over the saved file.
 
